@@ -1,3 +1,4 @@
+
 import React, { useRef, useEffect } from 'react';
 import { TranscriptEntry } from '../types';
 import { timestampToSeconds } from '../services/utils';
@@ -21,6 +22,8 @@ export const Transcript: React.FC<TranscriptProps> = ({ transcript, currentTime 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (!Array.isArray(transcript)) return;
+
     // Find the index of the currently active transcript entry
     const activeEntryIndex = transcript.findIndex((entry, index) => {
       const entryStartSeconds = timestampToSeconds(entry.timestamp);
@@ -40,6 +43,14 @@ export const Transcript: React.FC<TranscriptProps> = ({ transcript, currentTime 
     }
   }, [currentTime, transcript]);
 
+  if (!Array.isArray(transcript) || transcript.length === 0) {
+    return (
+        <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 border border-gray-700">
+            <h3 className="text-2xl font-bold mb-4 text-white">Call Transcript</h3>
+            <p className="text-gray-400">Transcript data is not available.</p>
+        </div>
+    );
+  }
 
   return (
     <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 border border-gray-700">

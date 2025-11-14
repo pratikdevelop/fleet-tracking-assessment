@@ -44,11 +44,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ result, audioFile, onReset
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-          <SentimentChart data={result.sentimentData} />
-          <Transcript transcript={result.transcript} currentTime={currentTime} />
+          {result.sentimentData && <SentimentChart data={result.sentimentData} />}
+          {result.transcript && <Transcript transcript={result.transcript} currentTime={currentTime} />}
         </div>
         <div className="lg:col-span-1">
-          <CoachingCard data={result.coachingCard} />
+          {result.coachingCard && <CoachingCard data={result.coachingCard} />}
         </div>
       </div>
     </div>

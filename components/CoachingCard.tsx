@@ -18,12 +18,16 @@ export const CoachingCard: React.FC<CoachingCardProps> = ({ data }) => {
             What Went Well
         </h4>
         <ul className="space-y-2 list-inside">
-            {data.strengths.map((item, index) => (
-                <li key={index} className="text-gray-300 flex items-start">
-                    <span className="text-green-400 mr-2 mt-1">&#8226;</span>
-                    {item}
-                </li>
-            ))}
+            {Array.isArray(data.strengths) && data.strengths.length > 0 ? (
+                data.strengths.map((item, index) => (
+                    <li key={index} className="text-gray-300 flex items-start">
+                        <span className="text-green-400 mr-2 mt-1">&#8226;</span>
+                        {item}
+                    </li>
+                ))
+            ) : (
+                <li className="text-gray-400">No specific strengths were identified.</li>
+            )}
         </ul>
       </div>
 
@@ -33,12 +37,16 @@ export const CoachingCard: React.FC<CoachingCardProps> = ({ data }) => {
             Missed Opportunities
         </h4>
         <ul className="space-y-2 list-inside">
-            {data.opportunities.map((item, index) => (
-                <li key={index} className="text-gray-300 flex items-start">
-                    <span className="text-yellow-400 mr-2 mt-1">&#8226;</span>
-                    {item}
-                </li>
-            ))}
+            {Array.isArray(data.opportunities) && data.opportunities.length > 0 ? (
+                data.opportunities.map((item, index) => (
+                    <li key={index} className="text-gray-300 flex items-start">
+                        <span className="text-yellow-400 mr-2 mt-1">&#8226;</span>
+                        {item}
+                    </li>
+                ))
+            ) : (
+                <li className="text-gray-400">No specific opportunities were identified.</li>
+            )}
         </ul>
       </div>
     </div>

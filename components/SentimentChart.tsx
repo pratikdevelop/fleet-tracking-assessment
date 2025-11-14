@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { SentimentDataPoint } from '../types';
 
@@ -23,10 +24,21 @@ export const SentimentChart: React.FC<SentimentChartProps> = ({ data }) => {
   // Access Recharts from the window object inside the component to ensure it has loaded
   const Recharts = (window as any).Recharts;
 
-  if (!Recharts) {
+  if (!Recharts || !Recharts.ResponsiveContainer) {
     return (
       <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 border border-gray-700 flex items-center justify-center" style={{minHeight: '350px'}}>
         <p className="text-gray-400">Loading Chart Library...</p>
+      </div>
+    );
+  }
+  
+  if (!Array.isArray(data) || data.length === 0) {
+    return (
+      <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 border border-gray-700">
+        <h3 className="text-2xl font-bold mb-6 text-white">Engagement Over Time</h3>
+        <div style={{ width: '100%', height: 300 }} className="flex items-center justify-center">
+            <p className="text-gray-400">No engagement data available to display.</p>
+        </div>
       </div>
     );
   }
